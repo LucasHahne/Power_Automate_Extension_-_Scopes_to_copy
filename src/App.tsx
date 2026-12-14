@@ -1,5 +1,8 @@
+import { useState } from "react";
 import "./App.css";
-import List from "./components/List";
+import ConnectorGrid from "./components/Connectors/ConnectorGrid";
+import ConnectorDetail from "./components/Connectors/ConnectorDetail";
+import SearchResults from "./components/Connectors/SearchResults";
 import OptionsSection from "./components/Options";
 import ExpandPanelSettingsRow from "./components/Options/ExpandPanelSettingsRow";
 import ExpandExpressionWindowSettingsRow from "./components/Options/ExpandExpressionWindowSettingsRow";
@@ -11,7 +14,7 @@ import { availableSnippets } from "./config/snippetLoader";
 import { githubIssueUrls, getReportBugUrl } from "./config/githubIssues";
 import { browserAPI, isExtensionContext } from "./utils/browserAPI";
 import type { ListItem } from "./types";
-import { usePersistedSnippetCategoryCollapse } from "./hooks/usePersistedSnippetCategoryCollapse";
+import { useSelectedConnector } from "./hooks/useSelectedConnector";
 import { useScopeMode } from "./hooks/useScopeMode";
 import { useWhatsNew } from "./hooks/useWhatsNew";
 
@@ -48,10 +51,19 @@ const InfoIcon = () => (
 function App() {
   const { mode, setMode, hydrated: scopeModeHydrated } = useScopeMode();
   const {
-    getCollapsed,
-    setCollapsed,
-    hydrated: categoryCollapseHydrated,
-  } = usePersistedSnippetCategoryCollapse();
+    selectedId: selectedConnectorId,
+    setSelectedId: setSelectedConnectorId,
+    hydrated: selectedConnectorHydrated,
+  } = useSelectedConnector();
+  const [searchQuery, setSearchQuery] = useState("");
+  const isSearching = searchQuery.trim().length > 0;
+  const selectedConnector =
+    availableSnippets.find((c) => c.id === selectedConnectorId) ?? null;
+
+  const openConnector = (connectorId: string) => {
+    setSearchQuery("");
+    setSelectedConnectorId(connectorId);
+  };
   const {
     shouldShow: showWhatsNew,
     dismiss: dismissWhatsNew,
@@ -95,26 +107,42 @@ function App() {
           {scopeModeHydrated && (
             <>
               <ScopeModeSwitch mode={mode} onModeChange={setMode} />
-              {mode === "prebuilt" && !categoryCollapseHydrated && (
+              {mode === "prebuilt" && !selectedConnectorHydrated && (
                 <p className="rounded-sm bg-white px-3 py-2 text-sm text-gray-500 shadow-md">
                   Loading…
                 </p>
               )}
-              {mode === "prebuilt" &&
-                categoryCollapseHydrated &&
-                availableSnippets.map((category) => (
-                  <List
-                    key={category.id}
-                    title={category.title}
-                    gradient={category.gradient}
-                    items={category.items}
-                    isCollapsed={getCollapsed(category.id)}
-                    onCollapsedChange={(collapsed) =>
-                      setCollapsed(category.id, collapsed)
-                    }
-                    onCopyClick={handleCopyClick}
+              {mode === "prebuilt" && selectedConnectorHydrated && (
+                <>
+                  <input
+                    type="search"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search all scopes…"
+                    aria-label="Search all scopes"
+                    className="w-full rounded-sm border border-gray-300 bg-white px-3 py-1.5 text-sm text-gray-800 shadow-md focus:outline-none focus:ring-2 focus:ring-green-500"
                   />
-                ))}
+                  {isSearching ? (
+                    <SearchResults
+                      connectors={availableSnippets}
+                      query={searchQuery}
+                      onCopyClick={handleCopyClick}
+                      onOpenConnector={openConnector}
+                    />
+                  ) : selectedConnector ? (
+                    <ConnectorDetail
+                      connector={selectedConnector}
+                      onBack={() => setSelectedConnectorId(null)}
+                      onCopyClick={handleCopyClick}
+                    />
+                  ) : (
+                    <ConnectorGrid
+                      connectors={availableSnippets}
+                      onSelect={openConnector}
+                    />
+                  )}
+                </>
+              )}
               {mode === "custom" && <CustomScopesSection />}
             </>
           )}

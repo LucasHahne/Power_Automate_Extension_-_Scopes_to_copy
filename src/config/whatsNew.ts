@@ -21,8 +21,9 @@ export interface WhatsNew {
 }
 
 export const WHATS_NEW: WhatsNew = {
-  version: "2.1.2.0",
+  version: "2.2.0.0",
   highlights: [
-    "New Word category: Populate Word template and save it as PDF to Sharepoint (fills a template, converts it to PDF, then cleans up the temporary Word file), and Save Word as PDF to Sharepoint (converts an existing Word document to PDF).",
+    "New layout: prebuilt scopes are now shown as one card per connector. Click a card to see all of its scopes, and use the back arrow to return to the overview. The panel remembers which connector you had open.",
+    "New search box: type part of a scope or connector name to find matching scopes across every connector at once.",
   ],
 };

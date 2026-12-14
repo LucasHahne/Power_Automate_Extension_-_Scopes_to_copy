@@ -19,6 +19,8 @@ export interface SnippetCategory {
   id: string;
   title: string;
   gradient: string;
+  /** Larger connector icon for the card and detail header. */
+  icon: React.ReactNode;
   items: ListItem[];
 }
 

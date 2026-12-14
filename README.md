@@ -1,6 +1,6 @@
 # Power Automate Browser Extension - Scopes to Copy
 
-**Version:** 2.1.2.0
+**Version:** 2.2.0.0
 
 Hey there! Welcome to the Power Automate Browser Extension - Scopes to Copy – your friendly companion for building Power Automate flows faster and easier. This extension gives you instant access to ready-to-use action templates right from your browser toolbar. Just click, copy, and paste into your flows!
 
@@ -72,9 +72,10 @@ The library is constantly growing with new actions and templates!
 
 1. **Click the extension icon** in your browser toolbar
 2. **Choose your scope source** – Below the settings, use the switch to select **Prebuilt** (built-in categories) or **Custom** (your own saved scopes). Your choice is saved and restored when you open the side panel again (no flash to the wrong mode while settings load).
-3. **Browse the categories** – Click any category header to expand or collapse. Which categories are open stays saved for your next visit.
-4. **Copy what you need** – Click the copy icon (📋) next to any action
-5. **Paste into Power Automate** – The JSON is on your clipboard, ready to go!
+3. **Pick a connector** – Prebuilt scopes are grouped into one card per connector (SharePoint, Excel, Outlook, …), each showing how many scopes it holds. Click a card to see its scopes, and use the back arrow to return to the overview. The connector you had open is remembered for your next visit.
+4. **Or search** – Type in **Search all scopes** to find matching scopes across every connector at once.
+5. **Copy what you need** – Click the copy icon (📋) next to any action
+6. **Paste into Power Automate** – The JSON is on your clipboard, ready to go!
 
 **What's new:** Click the info icon next to the version number in the footer to reopen the release notes popup for the current version.
 
@@ -143,6 +144,11 @@ If you run into any problems or have questions:
 - Check existing issues to see if someone else has had the same question
 
 ## Version history
+
+### 2.2.0.0
+
+- **New layout — connector cards:** Prebuilt scopes are shown as one card per connector with its scope count. Clicking a card opens that connector's scopes; the back arrow returns to the overview. The open connector is remembered between visits (replaces the old per-category collapse state).
+- **New feature — search:** A search box above the cards finds scopes by name (or connector name) across all connectors.
 
 ### 2.1.2.0
 
