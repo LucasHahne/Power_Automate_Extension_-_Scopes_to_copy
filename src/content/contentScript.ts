@@ -83,7 +83,7 @@ browserAPI.storage.local
     const copyJsonExpressionActive =
       typeof result.copyJsonExpressionActive === "boolean"
         ? result.copyJsonExpressionActive
-        : true;
+        : false;
 
     const toSet: Record<string, number | boolean> = {};
     if (result.copyJsonExpressionActive === undefined) {

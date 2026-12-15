@@ -4,7 +4,7 @@ import { browserAPI, isExtensionContext } from "../utils/browserAPI";
 const STORAGE_KEY_ACTIVE = "copyJsonExpressionActive";
 
 export function useCopyJsonExpressionSettings() {
-  const [isActive, setIsActive] = useState(true);
+  const [isActive, setIsActive] = useState(false);
 
   useEffect(() => {
     if (!isExtensionContext()) return;
@@ -13,7 +13,7 @@ export function useCopyJsonExpressionSettings() {
       .get([STORAGE_KEY_ACTIVE])
       .then((result: Record<string, unknown>) => {
         const raw = result[STORAGE_KEY_ACTIVE];
-        setIsActive(typeof raw === "boolean" ? raw : true);
+        setIsActive(typeof raw === "boolean" ? raw : false);
       })
       .catch((err) =>
         console.error("Error loading copy JSON expression setting:", err),

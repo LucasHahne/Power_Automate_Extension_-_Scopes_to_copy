@@ -25,6 +25,8 @@ export const WHATS_NEW: WhatsNew = {
   highlights: [
     "New layout: prebuilt scopes are now shown as one card per connector. Click a card to see all of its scopes, and use the back arrow to return to the overview. The panel remembers which connector you had open.",
     "Fresh look: a dark header with the extension logo, rounded cards and a calmer blue accent colour throughout the panel.",
+    "Settings moved behind the gear icon in the top-right corner of the header, so the scopes get more room.",
+    "Copy expression on JSON click is now off by default for new installs. Turn it on in the settings if you want it.",
     "New search box: type part of a scope or connector name to find matching scopes across every connector at once.",
   ],
 };
