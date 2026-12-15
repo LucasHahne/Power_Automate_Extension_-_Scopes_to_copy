@@ -30,7 +30,7 @@ export default function ConnectorDetail({
   return (
     <div className="w-full overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
       <div
-        className={`h-1 w-full bg-linear-to-r ${connector.gradient || DEFAULT_GRADIENT}`}
+        className={`h-1.5 w-full bg-linear-to-r ${connector.gradient || DEFAULT_GRADIENT}`}
       />
       <div className="flex items-center gap-2 border-b border-slate-200 px-2 py-2">
         <button
