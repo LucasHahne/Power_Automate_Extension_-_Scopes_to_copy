@@ -30,7 +30,7 @@ export default function SearchResults({
 
   if (groups.length === 0) {
     return (
-      <p className="rounded-sm bg-white px-3 py-2 text-sm text-gray-500 shadow-md">
+      <p className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-500 shadow-sm">
         No scopes match “{query.trim()}”.
       </p>
     );
@@ -41,12 +41,12 @@ export default function SearchResults({
       {groups.map(({ connector, items }) => (
         <div
           key={connector.id}
-          className="w-full overflow-hidden rounded-sm bg-white shadow-md"
+          className="w-full overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"
         >
           <button
             type="button"
             onClick={() => onOpenConnector(connector.id)}
-            className="flex w-full cursor-pointer items-center justify-between border-b border-gray-200 bg-gray-50 px-4 py-1.5 text-left text-xs font-semibold uppercase tracking-wide text-gray-600 hover:text-blue-700"
+            className="flex w-full cursor-pointer items-center justify-between border-b border-slate-200 bg-slate-50 px-4 py-1.5 text-left text-xs font-semibold uppercase tracking-wide text-slate-600 hover:text-blue-700"
           >
             <span>{connector.title}</span>
             <span>{items.length}</span>

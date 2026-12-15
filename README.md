@@ -148,6 +148,7 @@ If you run into any problems or have questions:
 ### 2.2.0.0
 
 - **New layout — connector cards:** Prebuilt scopes are shown as one card per connector with its scope count. Clicking a card opens that connector's scopes; the back arrow returns to the overview. The open connector is remembered between visits (replaces the old per-category collapse state).
+- **Fresh look:** Dark slate header with the extension logo, rounded cards with soft borders, a segmented Prebuilt / Custom switch and a blue accent colour in place of the brown header and green toggles.
 - **New feature — search:** A search box above the cards finds scopes by name (or connector name) across all connectors.
 
 ### 2.1.2.0

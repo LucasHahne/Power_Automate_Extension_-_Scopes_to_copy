@@ -84,23 +84,35 @@ function App() {
 
   return (
     <div
-      className="flex min-h-full w-full flex-col bg-gray-100 p-2 box-border"
+      className="flex min-h-full w-full flex-col bg-slate-100 p-2 box-border"
       style={{ minHeight: "100vh" }}
     >
       <div className="min-h-0 flex-1 overflow-y-auto">
         <div className="space-y-2">
-          <div className="py-2 px-3 bg-linear-to-b from-yellow-900 to-yellow-600 rounded-sm">
-            <span className="text-2xl font-bold text-zinc-100">
-              Power Automate Scopes
-            </span>
-          </div>
+          <header className="flex items-center gap-3 rounded-xl bg-linear-to-br from-slate-900 via-slate-800 to-blue-900 px-3 py-3 shadow-sm">
+            <img
+              src="/icons/icon128.png"
+              alt=""
+              width={40}
+              height={40}
+              className="h-10 w-10 shrink-0 rounded-lg ring-1 ring-white/15"
+            />
+            <div className="min-w-0">
+              <h1 className="text-lg font-semibold leading-tight tracking-tight text-white">
+                Power Automate Scopes
+              </h1>
+              <p className="text-xs text-slate-300">
+                Copy-ready actions for your flows
+              </p>
+            </div>
+          </header>
           <OptionsSection>
             <ExpandPanelSettingsRow />
             <ExpandExpressionWindowSettingsRow />
             <CopyJsonExpressionSettingsRow />
           </OptionsSection>
           {!scopeModeHydrated && (
-            <p className="rounded-sm bg-white px-3 py-2 text-sm text-gray-500 shadow-md">
+            <p className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-500 shadow-sm">
               Loading…
             </p>
           )}
@@ -108,7 +120,7 @@ function App() {
             <>
               <ScopeModeSwitch mode={mode} onModeChange={setMode} />
               {mode === "prebuilt" && !selectedConnectorHydrated && (
-                <p className="rounded-sm bg-white px-3 py-2 text-sm text-gray-500 shadow-md">
+                <p className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-500 shadow-sm">
                   Loading…
                 </p>
               )}
@@ -120,7 +132,7 @@ function App() {
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search all scopes…"
                     aria-label="Search all scopes"
-                    className="w-full rounded-sm border border-gray-300 bg-white px-3 py-1.5 text-sm text-gray-800 shadow-md focus:outline-none focus:ring-2 focus:ring-green-500"
+                    className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 shadow-sm placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
                   />
                   {isSearching ? (
                     <SearchResults
@@ -148,7 +160,7 @@ function App() {
           )}
         </div>
       </div>
-      <footer className="mt-auto shrink-0 pt-3 border-t border-gray-300 text-sm text-gray-600 flex items-center justify-between gap-2">
+      <footer className="mt-auto shrink-0 pt-3 border-t border-slate-200 text-sm text-slate-600 flex items-center justify-between gap-2">
         <div className="flex flex-wrap justify-center gap-x-3 gap-y-1">
           <a
             href={reportBugUrl}

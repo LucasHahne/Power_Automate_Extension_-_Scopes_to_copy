@@ -5,11 +5,11 @@ const WIDTH_INPUT_DEBOUNCE_MS = 1000;
 
 const inputBaseClass =
   "w-16 rounded-sm border border-gray-300 bg-white px-2 py-1 text-sm text-gray-800 " +
-  "focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2";
+  "focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2";
 
 const switchBaseClass =
   "relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border-2 p-0.5 transition-colors " +
-  "focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-green-500";
+  "focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-blue-500";
 
 export default function ExpandExpressionWindowSettingsRow() {
   const {
@@ -94,7 +94,7 @@ export default function ExpandExpressionWindowSettingsRow() {
           onClick={toggleActive}
           className={`${switchBaseClass} ${
             isActive
-              ? "justify-end border-green-400 bg-green-400"
+              ? "justify-end border-blue-600 bg-blue-600"
               : "justify-start border-gray-300 bg-gray-300"
           }`}
         >
