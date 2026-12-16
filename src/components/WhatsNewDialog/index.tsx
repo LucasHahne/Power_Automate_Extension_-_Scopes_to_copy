@@ -105,7 +105,7 @@ export default function WhatsNewDialog({
           <button
             type="button"
             onClick={handleReviewClick}
-            className="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-md text-sm font-medium bg-green-500 text-white hover:bg-green-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-green-500 transition-colors"
+            className="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-md text-sm font-medium bg-blue-600 text-white hover:bg-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-blue-500 transition-colors"
           >
             <StarIcon />
             Leave a review

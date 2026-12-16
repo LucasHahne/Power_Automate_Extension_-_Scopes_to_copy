@@ -1,6 +1,6 @@
 # Power Automate Browser Extension - Scopes to Copy
 
-**Version:** 2.1.2.0
+**Version:** 2.2.0.0
 
 Hey there! Welcome to the Power Automate Browser Extension - Scopes to Copy – your friendly companion for building Power Automate flows faster and easier. This extension gives you instant access to ready-to-use action templates right from your browser toolbar. Just click, copy, and paste into your flows!
 
@@ -72,9 +72,10 @@ The library is constantly growing with new actions and templates!
 
 1. **Click the extension icon** in your browser toolbar
 2. **Choose your scope source** – Below the settings, use the switch to select **Prebuilt** (built-in categories) or **Custom** (your own saved scopes). Your choice is saved and restored when you open the side panel again (no flash to the wrong mode while settings load).
-3. **Browse the categories** – Click any category header to expand or collapse. Which categories are open stays saved for your next visit.
-4. **Copy what you need** – Click the copy icon (📋) next to any action
-5. **Paste into Power Automate** – The JSON is on your clipboard, ready to go!
+3. **Pick a connector** – Prebuilt scopes are grouped into one card per connector (SharePoint, Excel, Outlook, …), each showing how many scopes it holds. Click a card to open its scopes; you can open several connectors at once. Close one with its × button or by clicking its card again. The connectors you had open are remembered for your next visit.
+4. **Or search** – Type in **Search all scopes** to find matching scopes across every connector at once.
+5. **Copy what you need** – Click the copy icon (📋) next to any action
+6. **Paste into Power Automate** – The JSON is on your clipboard, ready to go!
 
 **What's new:** Click the info icon next to the version number in the footer to reopen the release notes popup for the current version.
 
@@ -90,6 +91,8 @@ All custom scopes are listed under the **Custom** header (rainbow-styled) and ar
 
 ### Settings
 
+Open the settings with the **gear icon** in the top-right corner of the header.
+
 **Expand expression window**: When enabled, the raw Inputs/Outputs (expression) window is widened to a configurable percentage of the screen so you can debug and see values more easily. You can set the width and toggle it on or off in the extension options.
 
 **Expand output and input panel**: When enabled, the output and input panel is widened to a configurable percentage. Width and on/off can be set in the extension options.
@@ -100,7 +103,7 @@ All custom scopes are listed under the **Custom** header (rainbow-styled) and ar
 outputs('Get_worksheets_-_Production_Data_Large')?['body']?['value']?[0]?['name']
 ```
 
-Paste it straight into the expression editor (no leading `@` needed). For **Initialize variable** / **Set variable** (and related) actions, the expression uses `variables('varName')` instead of the long `outputs(...)` path when the variable name is visible in the JSON. The path is built from the JSON already in the editor DOM (including lines scrolled out of view) and uses the exact character you clicked, so nested array items like `values[2][0]` keep both indexes. Toggle it on or off in the extension options.
+Paste it straight into the expression editor (no leading `@` needed). For **Initialize variable** / **Set variable** (and related) actions, the expression uses `variables('varName')` instead of the long `outputs(...)` path when the variable name is visible in the JSON. The path is built from the JSON already in the editor DOM (including lines scrolled out of view) and uses the exact character you clicked, so nested array items like `values[2][0]` keep both indexes. Off by default; toggle it on or off in the extension settings.
 
 ## Want to Add a New Flow Action?
 
@@ -143,6 +146,14 @@ If you run into any problems or have questions:
 - Check existing issues to see if someone else has had the same question
 
 ## Version history
+
+### 2.2.0.0
+
+- **New layout — connector cards:** Prebuilt scopes are shown as one card per connector with its scope count. Clicking a card opens that connector's scopes above the cards, and several connectors can be open at once; the × button or a second click on the card closes it. The open connectors are remembered between visits (replaces the old per-category collapse state).
+- **Fresh look:** Dark slate header with the extension logo, rounded cards with soft borders, a segmented Prebuilt / Custom switch and a blue accent colour in place of the brown header and green toggles.
+- **Settings behind a gear icon:** The extension settings now open from the gear icon in the top-right corner of the header instead of always being shown.
+- **Default change:** **Copy expression on JSON click** is off by default for new installs. Existing installs keep their current setting.
+- **New feature — search:** A search box above the cards finds scopes by name (or connector name) across all connectors.
 
 ### 2.1.2.0
 

@@ -60,7 +60,7 @@ const DeleteIcon = () => (
 
 const inputBaseClass =
   "w-full rounded-sm border border-gray-300 bg-white px-2 py-1.5 text-sm text-gray-800 " +
-  "focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2";
+  "focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2";
 
 export default function CustomScopesSection() {
   const { customScopes, addScope, removeScope } = useCustomScopes();
@@ -135,7 +135,7 @@ export default function CustomScopesSection() {
 
   return (
     <div className="space-y-2">
-      <div className="w-full overflow-auto shadow-md bg-white rounded-sm">
+      <div className="w-full overflow-auto rounded-xl border border-slate-200 bg-white shadow-sm">
         <div
           className="px-4 py-2 rounded-t-sm cursor-default flex items-center justify-between gap-2"
           style={{ background: RAINBOW_GRADIENT }}
@@ -257,7 +257,7 @@ export default function CustomScopesSection() {
                 <button
                   type="submit"
                   disabled={!name.trim()}
-                  className="py-2 px-3 rounded-md text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-green-500 disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-gray-300 enabled:bg-green-500 enabled:text-white enabled:hover:bg-green-600"
+                  className="py-2 px-3 rounded-md text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-blue-500 disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-gray-300 enabled:bg-blue-600 enabled:text-white enabled:hover:bg-blue-700"
                 >
                   Add scope
                 </button>

@@ -88,6 +88,7 @@ export function getSnippets(): SnippetCategory[] {
       id: category.id,
       title: category.title,
       gradient: category.gradient,
+      icon: hasIcon(category.iconKey) ? getIcon(category.iconKey, 32) : null,
       items,
     };
   });

@@ -86,7 +86,7 @@ function ListContent({
 
   return (
     <div className="w-full">
-      <ul className="divide-y divide-gray-200">
+      <ul className="divide-y divide-slate-100">
         {items.map((item, index) => {
           const itemId = item.id || index;
           const isCopied = copiedItemId === itemId;
@@ -95,12 +95,12 @@ function ListContent({
             <li
               key={item.id || index}
               onClick={() => onItemClick?.(item)}
-              className="flex items-center gap-3 px-4 py-1 hover:bg-gray-50 cursor-pointer transition-colors"
+              className="flex items-center gap-3 px-4 py-1 hover:bg-slate-50 cursor-pointer transition-colors"
             >
               <div className="shrink-0 text-gray-600 rounded-sm">
                 {item.icon}
               </div>
-              <span className="text-sm font-medium text-gray-900 flex-1">
+              <span className="text-sm font-medium text-slate-800 flex-1">
                 {item.name}
               </span>
               <button
@@ -108,7 +108,7 @@ function ListContent({
                 className={`shrink-0 p-2 rounded-md transition-colors ${
                   isCopied
                     ? "text-green-600 bg-green-50"
-                    : "text-gray-500 hover:text-blue-600 hover:bg-blue-50"
+                    : "text-slate-400 hover:text-blue-600 hover:bg-blue-50"
                 }`}
                 aria-label={isCopied ? "Copied" : "Copy"}
               >

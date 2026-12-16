@@ -30,7 +30,7 @@ function OptionsSection({
   if (!hasOptions && !hasChildren) return null;
 
   return (
-    <div className="w-full bg-white rounded-sm shadow-md overflow-hidden">
+    <div className="w-full bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
       {title ? (
         <div className="px-2 py-1.5 text-xs font-medium text-gray-500 uppercase tracking-wide border-b border-gray-200">
           {title}

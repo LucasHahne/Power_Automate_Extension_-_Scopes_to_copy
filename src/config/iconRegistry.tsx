@@ -32,10 +32,10 @@ const iconMap: Record<IconKey, ComponentType<IconProps>> = {
   Word: WordIcon,
 };
 
-export function getIcon(key: IconKey): ReactNode {
+export function getIcon(key: IconKey, size?: number): ReactNode {
   const IconComponent = iconMap[key];
   if (!IconComponent) return null;
-  return <IconComponent />;
+  return <IconComponent size={size} />;
 }
 
 export function hasIcon(key: string): key is IconKey {
