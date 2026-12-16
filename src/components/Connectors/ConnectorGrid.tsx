@@ -3,7 +3,8 @@ import { DEFAULT_GRADIENT } from "../../constants";
 
 interface ConnectorGridProps {
   connectors: SnippetCategory[];
-  onSelect: (connectorId: string) => void;
+  openIds: string[];
+  onToggle: (connectorId: string) => void;
 }
 
 function scopeCountLabel(count: number): string {
@@ -12,17 +13,26 @@ function scopeCountLabel(count: number): string {
 
 export default function ConnectorGrid({
   connectors,
-  onSelect,
+  openIds,
+  onToggle,
 }: ConnectorGridProps) {
   return (
     <div className="grid grid-cols-2 gap-2">
-      {connectors.map((connector) => (
+      {connectors.map((connector) => {
+        const isOpen = openIds.includes(connector.id);
+        return (
         <button
           key={connector.id}
           type="button"
-          onClick={() => onSelect(connector.id)}
+          onClick={() => onToggle(connector.id)}
+          aria-pressed={isOpen}
           aria-label={`${connector.title}, ${scopeCountLabel(connector.items.length)}`}
-          className="group flex cursor-pointer flex-col overflow-hidden rounded-xl border border-slate-200 bg-white text-left shadow-sm transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+          title={isOpen ? "Close this connector" : "Open this connector"}
+          className={`group flex cursor-pointer flex-col overflow-hidden rounded-xl border text-left shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 ${
+            isOpen
+              ? "border-blue-500 bg-blue-50 ring-1 ring-blue-500"
+              : "border-slate-200 bg-white hover:border-blue-300"
+          }`}
         >
           <div
             className={`h-1.5 w-full shrink-0 bg-linear-to-r ${connector.gradient || DEFAULT_GRADIENT}`}
@@ -41,7 +51,8 @@ export default function ConnectorGrid({
             </div>
           </div>
         </button>
-      ))}
+        );
+      })}
     </div>
   );
 }

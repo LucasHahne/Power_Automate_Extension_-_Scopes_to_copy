@@ -72,7 +72,7 @@ The library is constantly growing with new actions and templates!
 
 1. **Click the extension icon** in your browser toolbar
 2. **Choose your scope source** – Below the settings, use the switch to select **Prebuilt** (built-in categories) or **Custom** (your own saved scopes). Your choice is saved and restored when you open the side panel again (no flash to the wrong mode while settings load).
-3. **Pick a connector** – Prebuilt scopes are grouped into one card per connector (SharePoint, Excel, Outlook, …), each showing how many scopes it holds. Click a card to see its scopes, and use the back arrow to return to the overview. The connector you had open is remembered for your next visit.
+3. **Pick a connector** – Prebuilt scopes are grouped into one card per connector (SharePoint, Excel, Outlook, …), each showing how many scopes it holds. Click a card to open its scopes; you can open several connectors at once. Close one with its × button or by clicking its card again. The connectors you had open are remembered for your next visit.
 4. **Or search** – Type in **Search all scopes** to find matching scopes across every connector at once.
 5. **Copy what you need** – Click the copy icon (📋) next to any action
 6. **Paste into Power Automate** – The JSON is on your clipboard, ready to go!
@@ -149,7 +149,7 @@ If you run into any problems or have questions:
 
 ### 2.2.0.0
 
-- **New layout — connector cards:** Prebuilt scopes are shown as one card per connector with its scope count. Clicking a card opens that connector's scopes; the back arrow returns to the overview. The open connector is remembered between visits (replaces the old per-category collapse state).
+- **New layout — connector cards:** Prebuilt scopes are shown as one card per connector with its scope count. Clicking a card opens that connector's scopes above the cards, and several connectors can be open at once; the × button or a second click on the card closes it. The open connectors are remembered between visits (replaces the old per-category collapse state).
 - **Fresh look:** Dark slate header with the extension logo, rounded cards with soft borders, a segmented Prebuilt / Custom switch and a blue accent colour in place of the brown header and green toggles.
 - **Settings behind a gear icon:** The extension settings now open from the gear icon in the top-right corner of the header instead of always being shown.
 - **Default change:** **Copy expression on JSON click** is off by default for new installs. Existing installs keep their current setting.

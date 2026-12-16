@@ -14,7 +14,7 @@ import { availableSnippets } from "./config/snippetLoader";
 import { githubIssueUrls, getReportBugUrl } from "./config/githubIssues";
 import { browserAPI, isExtensionContext } from "./utils/browserAPI";
 import type { ListItem } from "./types";
-import { useSelectedConnector } from "./hooks/useSelectedConnector";
+import { useOpenConnectors } from "./hooks/useOpenConnectors";
 import { useScopeMode } from "./hooks/useScopeMode";
 import { useWhatsNew } from "./hooks/useWhatsNew";
 
@@ -74,19 +74,38 @@ const InfoIcon = () => (
 function App() {
   const { mode, setMode, hydrated: scopeModeHydrated } = useScopeMode();
   const {
-    selectedId: selectedConnectorId,
-    setSelectedId: setSelectedConnectorId,
-    hydrated: selectedConnectorHydrated,
-  } = useSelectedConnector();
+    openIds: openConnectorIds,
+    open: openConnectorId,
+    close: closeConnector,
+    toggle: toggleConnectorId,
+    closeAll: closeAllConnectors,
+    hydrated: openConnectorsHydrated,
+  } = useOpenConnectors();
   const [searchQuery, setSearchQuery] = useState("");
   const [settingsOpen, setSettingsOpen] = useState(false);
   const isSearching = searchQuery.trim().length > 0;
-  const selectedConnector =
-    availableSnippets.find((c) => c.id === selectedConnectorId) ?? null;
+  const openConnectors = openConnectorIds
+    .map((id) => availableSnippets.find((c) => c.id === id))
+    .filter((c): c is (typeof availableSnippets)[number] => c !== undefined);
+
+  const scrollToConnector = (connectorId: string) => {
+    requestAnimationFrame(() => {
+      document
+        .getElementById(`connector-panel-${connectorId}`)
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  };
 
   const openConnector = (connectorId: string) => {
     setSearchQuery("");
-    setSelectedConnectorId(connectorId);
+    openConnectorId(connectorId);
+    scrollToConnector(connectorId);
+  };
+
+  const toggleConnector = (connectorId: string) => {
+    const opening = !openConnectorIds.includes(connectorId);
+    toggleConnectorId(connectorId);
+    if (opening) scrollToConnector(connectorId);
   };
   const {
     shouldShow: showWhatsNew,
@@ -162,12 +181,12 @@ function App() {
           {scopeModeHydrated && (
             <>
               <ScopeModeSwitch mode={mode} onModeChange={setMode} />
-              {mode === "prebuilt" && !selectedConnectorHydrated && (
+              {mode === "prebuilt" && !openConnectorsHydrated && (
                 <p className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-500 shadow-sm">
                   Loading…
                 </p>
               )}
-              {mode === "prebuilt" && selectedConnectorHydrated && (
+              {mode === "prebuilt" && openConnectorsHydrated && (
                 <>
                   <input
                     type="search"
@@ -184,17 +203,36 @@ function App() {
                       onCopyClick={handleCopyClick}
                       onOpenConnector={openConnector}
                     />
-                  ) : selectedConnector ? (
-                    <ConnectorDetail
-                      connector={selectedConnector}
-                      onBack={() => setSelectedConnectorId(null)}
-                      onCopyClick={handleCopyClick}
-                    />
                   ) : (
-                    <ConnectorGrid
-                      connectors={availableSnippets}
-                      onSelect={openConnector}
-                    />
+                    <>
+                      {openConnectors.map((connector) => (
+                        <ConnectorDetail
+                          key={connector.id}
+                          connector={connector}
+                          onClose={() => closeConnector(connector.id)}
+                          onCopyClick={handleCopyClick}
+                        />
+                      ))}
+                      {openConnectors.length > 0 && (
+                        <div className="flex items-center justify-between px-1 pt-1">
+                          <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                            All connectors
+                          </span>
+                          <button
+                            type="button"
+                            onClick={closeAllConnectors}
+                            className="cursor-pointer rounded-sm text-xs font-medium text-blue-600 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                          >
+                            Close all
+                          </button>
+                        </div>
+                      )}
+                      <ConnectorGrid
+                        connectors={availableSnippets}
+                        openIds={openConnectorIds}
+                        onToggle={toggleConnector}
+                      />
+                    </>
                   )}
                 </>
               )}
