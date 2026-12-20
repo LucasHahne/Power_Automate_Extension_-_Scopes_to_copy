@@ -1,0 +1,78 @@
+{
+  "nodeId": "Scope_-_CSV_to_JSON",
+  "serializedValue": {
+    "type": "Scope",
+    "actions": {
+      "CSV_Content": {
+        "type": "Compose",
+        "inputs": "Name,Department,City\nAnna,Finance,Hamburg\nBen,IT,Berlin\nChloe,Sales,Munich",
+        "runAfter": {}
+      },
+      "Delimiter": {
+        "type": "Compose",
+        "inputs": ",",
+        "runAfter": {
+          "CSV_Content": [
+            "Succeeded"
+          ]
+        }
+      },
+      "Filter_empty_lines": {
+        "type": "Query",
+        "inputs": {
+          "from": "@split(replace(replace(outputs('CSV_Content'), decodeUriComponent('%0D'), ''), decodeUriComponent('%EF%BB%BF'), ''), decodeUriComponent('%0A'))",
+          "where": "@not(empty(trim(item())))"
+        },
+        "runAfter": {
+          "Delimiter": [
+            "Succeeded"
+          ]
+        }
+      },
+      "Headers": {
+        "type": "Compose",
+        "inputs": "@split(first(body('Filter_empty_lines')), outputs('Delimiter'))",
+        "runAfter": {
+          "Filter_empty_lines": [
+            "Succeeded"
+          ]
+        }
+      },
+      "Rows": {
+        "type": "Compose",
+        "inputs": "@skip(body('Filter_empty_lines'), 1)",
+        "runAfter": {
+          "Headers": [
+            "Succeeded"
+          ]
+        }
+      },
+      "Select_cells": {
+        "type": "Select",
+        "inputs": {
+          "from": "@range(0, mul(length(outputs('Rows')), length(outputs('Headers'))))",
+          "select": "@concat(if(equals(mod(item(), length(outputs('Headers'))), 0), '{', ''), slice(string(createArray(trim(outputs('Headers')[mod(item(), length(outputs('Headers')))]))), 1, -1), ':', if(less(mod(item(), length(outputs('Headers'))), length(split(outputs('Rows')[div(item(), length(outputs('Headers')))], outputs('Delimiter')))), slice(string(createArray(trim(split(outputs('Rows')[div(item(), length(outputs('Headers')))], outputs('Delimiter'))[mod(item(), length(outputs('Headers')))]))), 1, -1), 'null'), if(equals(mod(item(), length(outputs('Headers'))), sub(length(outputs('Headers')), 1)), '}', ''))"
+        },
+        "runAfter": {
+          "Rows": [
+            "Succeeded"
+          ]
+        }
+      },
+      "CSV_as_JSON": {
+        "type": "Compose",
+        "inputs": "@json(concat('[', join(body('Select_cells'), ','), ']'))",
+        "runAfter": {
+          "Select_cells": [
+            "Succeeded"
+          ]
+        }
+      }
+    },
+    "runAfter": {}
+  },
+  "allConnectionData": {},
+  "staticResults": {},
+  "isScopeNode": true,
+  "mslaNode": true
+}

@@ -22,6 +22,8 @@ import getFileByFiletypeJson from "../data/sharepoint/getFileByFiletype.json";
 import getFileByFiletypeTxt from "../data/sharepoint/getFileByFiletype.txt?raw";
 import sendPicturesEmbeddedViaMailJson from "../data/dataverse/sendPicturesEmbeddedViaMail.json";
 import getTableRowsWhichContainDataJson from "../data/excel/getTableRowsWhichContainData.json";
+import csvToJsonUnder100kCellsJson from "../data/excel/csvToJsonUnder100kCells.json";
+import csvToJsonFrom100kCellsJson from "../data/excel/csvToJsonFrom100kCells.json";
 import saveAttachementToSharepointJson from "../data/outlook/saveAttachementToSharepoint.json";
 import batchCreateItemsInSharepointListJson from "../data/sharepoint/batchCreateItemsInSharepointList.json";
 import batchUpdateItemsInSharepointListJson from "../data/sharepoint/batchUpdateItemsInSharepointList.json";
@@ -54,6 +56,8 @@ const dataByPath: Record<string, unknown> = {
   "sharepoint/getFileByFiletype.txt": getFileByFiletypeTxt,
   "dataverse/sendPicturesEmbeddedViaMail.json": sendPicturesEmbeddedViaMailJson,
   "excel/getTableRowsWhichContainData.json": getTableRowsWhichContainDataJson,
+  "excel/csvToJsonUnder100kCells.json": csvToJsonUnder100kCellsJson,
+  "excel/csvToJsonFrom100kCells.json": csvToJsonFrom100kCellsJson,
   "outlook/saveAttachementToSharepoint.json": saveAttachementToSharepointJson,
   "sharepoint/batchCreateItemsInSharepointList.json":
     batchCreateItemsInSharepointListJson,
