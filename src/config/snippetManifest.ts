@@ -230,6 +230,22 @@ export const snippets: SnippetManifestItem[] = [
     fileType: "json",
   },
   {
+    id: "excelonline-3",
+    categoryId: "excelonline",
+    name: "CSV to JSON (under 100k cells)",
+    iconKey: "Excel",
+    dataPath: "excel/csvToJsonUnder100kCells.json",
+    fileType: "json",
+  },
+  {
+    id: "excelonline-4",
+    categoryId: "excelonline",
+    name: "CSV to JSON (100k cells and more)",
+    iconKey: "Excel",
+    dataPath: "excel/csvToJsonFrom100kCells.json",
+    fileType: "json",
+  },
+  {
     id: "dataverse-1",
     categoryId: "dataverse",
     name: "Send picture embedded via mail",

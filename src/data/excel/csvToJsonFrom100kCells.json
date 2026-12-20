@@ -1,0 +1,129 @@
+{
+  "nodeId": "Scope_-_CSV_to_JSON",
+  "serializedValue": {
+    "type": "Scope",
+    "actions": {
+      "Compose_-_Separator": {
+        "type": "Compose",
+        "inputs": "%3B",
+        "runAfter": {
+          "Initialize_variable_-_varCsvJson": [
+            "SUCCEEDED"
+          ]
+        }
+      },
+      "Compose_-_CSV_contents": {
+        "type": "Compose",
+        "inputs": "@base64ToString(body('Get_file_content')?['$content'])",
+        "runAfter": {
+          "Compose_-_Separator": [
+            "Succeeded"
+          ]
+        }
+      },
+      "Filter_array_-_non_empty_lines": {
+        "type": "Query",
+        "inputs": {
+          "from": "@split(replace(replace(uriComponent(outputs('Compose_-_CSV_contents')), '%EF%BB%BF', ''), '%0D', ''), '%0A')",
+          "where": "@greater(length(item()),0)"
+        },
+        "runAfter": {
+          "Compose_-_CSV_contents": [
+            "Succeeded"
+          ]
+        }
+      },
+      "Compose_-_Headers": {
+        "type": "Compose",
+        "inputs": "@split(first(body('Filter_array_-_non_empty_lines')), outputs('Compose_-_Separator'))",
+        "runAfter": {
+          "Filter_array_-_non_empty_lines": [
+            "Succeeded"
+          ]
+        }
+      },
+      "Compose_-_Rows": {
+        "type": "Compose",
+        "inputs": "@skip(body('Filter_array_-_non_empty_lines'), 1)",
+        "runAfter": {
+          "Compose_-_Headers": [
+            "Succeeded"
+          ]
+        }
+      },
+      "Compose_-_Column_count": {
+        "type": "Compose",
+        "inputs": "@length(outputs('Compose_-_Headers'))",
+        "runAfter": {
+          "Compose_-_Rows": [
+            "Succeeded"
+          ]
+        }
+      },
+      "Apply_to_each_-_row_batch": {
+        "type": "Foreach",
+        "foreach": "@chunk(outputs('Compose_-_Rows'), div(100000, outputs('Compose_-_Column_count')))",
+        "actions": {
+          "Select_-_cells_as_key_value_pairs": {
+            "type": "Select",
+            "inputs": {
+              "from": "@range(0, mul(length(items('Apply_to_each_-_row_batch')), outputs('Compose_-_Column_count')))",
+              "select": "@concat(if(equals(mod(item(), outputs('Compose_-_Column_count')), 0), '{', ''), '\"', replace(replace(decodeUriComponent(coalesce(first(skip(outputs('Compose_-_Headers'), mod(item(), outputs('Compose_-_Column_count')))), '')), '\\', '\\\\'), '\"', '\\\"'), '\":\"', replace(replace(decodeUriComponent(coalesce(first(skip(split(items('Apply_to_each_-_row_batch')[div(item(), outputs('Compose_-_Column_count'))], outputs('Compose_-_Separator')), mod(item(), outputs('Compose_-_Column_count')))), '')), '\\', '\\\\'), '\"', '\\\"'), '\"', if(equals(mod(item(), outputs('Compose_-_Column_count')), sub(outputs('Compose_-_Column_count'), 1)), '}', ''))"
+            }
+          },
+          "Append_to_string_variable_-_batch_JSON": {
+            "type": "AppendToStringVariable",
+            "inputs": {
+              "name": "varCsvJson",
+              "value": "@concat(',', join(body('Select_-_cells_as_key_value_pairs'), ','))"
+            },
+            "runAfter": {
+              "Select_-_cells_as_key_value_pairs": [
+                "Succeeded"
+              ]
+            }
+          }
+        },
+        "runAfter": {
+          "Compose_-_Column_count": [
+            "Succeeded"
+          ]
+        },
+        "runtimeConfiguration": {
+          "concurrency": {
+            "repetitions": 1
+          }
+        }
+      },
+      "Compose_-_JSON_output": {
+        "type": "Compose",
+        "inputs": "@json(concat('[', substring(variables('varCsvJson'), min(1, length(variables('varCsvJson')))), ']'))",
+        "runAfter": {
+          "Apply_to_each_-_row_batch": [
+            "Succeeded"
+          ]
+        }
+      },
+      "Initialize_variable_-_varCsvJson": {
+        "type": "InitializeVariable",
+        "inputs": {
+          "variables": [
+            {
+              "name": "varCsvJson",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    "runAfter": {
+      "Get_file_content": [
+        "Succeeded"
+      ]
+    }
+  },
+  "allConnectionData": {},
+  "staticResults": {},
+  "isScopeNode": true,
+  "mslaNode": true
+}

@@ -50,6 +50,8 @@ Error handling scopes require a **Scope - try** that wraps the actions you want 
 ### Excel Online (Business)
 
 - Filter Tablerows which are not empty
+- CSV to JSON (under 100k cells)
+- CSV to JSON (100k cells and more)
 
 ### Dataverse
 
